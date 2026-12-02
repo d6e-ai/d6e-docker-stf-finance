@@ -1,6 +1,6 @@
 # D6E Close Management STF
 
-月次決算プロセスの管理（タスク追跡、依存関係、進捗モニタリング）を行う Docker STF です。
+月次決算プロセスの管理 (タスク追跡、依存関係、進捗モニタリング) を行う Docker STF です。
 
 **Docker Image**: `ghcr.io/d6e-ai/stf-close-management:latest`
 
@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// 決算カレンダー生成（データベース不要）
+// 決算カレンダー生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -61,7 +61,7 @@ d6e_execute_workflow({
   },
 });
 
-// 決算タスク初期化（データベース不要）
+// 決算タスク初期化 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -76,7 +76,7 @@ d6e_execute_workflow({
   },
 });
 
-// クリティカルパス分析（データベース不要）
+// クリティカルパス分析 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -99,7 +99,7 @@ d6e_execute_workflow({
 
 ## 入出力例
 
-### 決算カレンダー生成（データベース不要）
+### 決算カレンダー生成 (データベース不要)
 
 **入力**:
 
@@ -150,7 +150,7 @@ d6e_execute_workflow({
 }
 ```
 
-### 決算タスク初期化（データベース不要）
+### 決算タスク初期化 (データベース不要)
 
 **入力**:
 
@@ -217,7 +217,7 @@ d6e_execute_workflow({
 }
 ```
 
-### クリティカルパス分析（データベース不要）
+### クリティカルパス分析 (データベース不要)
 
 **入力**:
 
@@ -265,7 +265,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで月次決算管理を行うDockerスキルを使用してください。
@@ -273,7 +273,7 @@ D6Eで月次決算管理を行うDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "close-management"）
+1. d6e_create_stf でSTFを作成 (name: "close-management")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-close-management:latest\"}"
@@ -281,9 +281,9 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "generate_close_calendar": 決算カレンダー生成（period, period_end_date必須）
-- "initialize_close_tasks": 決算タスク初期化（period, period_end_date必須、assigneesオプション）
-- "get_critical_path": クリティカルパス分析（period必須）
+- "generate_close_calendar": 決算カレンダー生成 (period, period_end_date必須)
+- "initialize_close_tasks": 決算タスク初期化 (period, period_end_date必須、assigneesオプション)
+- "get_critical_path": クリティカルパス分析 (period必須)
 
 データベース必要な操作:
 - "update_task_status": タスクステータス更新
@@ -322,7 +322,7 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 
 実行ステップ:
-1. STF作成（name: "close-management", runtime: "docker"）
+1. STF作成 (name: "close-management", runtime: "docker")
 
 2. 決算タスクの初期化:
    - operation: "initialize_close_tasks"
@@ -341,7 +341,7 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
    - period: "2025-01"
 
 4. 結果の表示:
-   - 25タスクの一覧（日別）
+   - 25タスクの一覧 (日別)
    - 各担当者のタスク数
    - クリティカルパス上のタスク
    - 決算短縮のための改善提案
@@ -349,9 +349,9 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 決算を効率化するためのアドバイスもお願いします。
 ```
 
-## 標準決算タスク（25 タスク/5 日）
+## 標準決算タスク (25 タスク/5 日)
 
-### T+1（期末翌営業日）
+### T+1 (期末翌営業日)
 
 | タスク                                 | カテゴリ     | 依存関係 |
 | -------------------------------------- | ------------ | -------- |
@@ -410,7 +410,7 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 | `NOT_STARTED` | 未着手                       |
 | `IN_PROGRESS` | 進行中                       |
 | `COMPLETED`   | 完了                         |
-| `BLOCKED`     | ブロック（依存タスク未完了） |
+| `BLOCKED`     | ブロック (依存タスク未完了)  |
 
 ## トラブルシューティング
 
@@ -428,7 +428,7 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 # ビルド
 docker build -t stf-close-management:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

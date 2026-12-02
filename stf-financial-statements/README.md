@@ -1,6 +1,6 @@
 # D6E Financial Statements STF
 
-GAAP 形式の財務諸表（損益計算書、貸借対照表、キャッシュフロー計算書、試算表）を生成する Docker STF です。
+GAAP 形式の財務諸表 (損益計算書、貸借対照表、キャッシュフロー計算書、試算表) を生成する Docker STF です。
 
 **Docker Image**: `ghcr.io/d6e-ai/stf-financial-statements:latest`
 
@@ -59,7 +59,7 @@ d6e_execute_workflow({
   },
 });
 
-// 損益計算書の生成（期間比較付き）
+// 損益計算書の生成 (期間比較付き)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -94,7 +94,7 @@ d6e_execute_workflow({
 | --------------------------- | -------------- | ------------------------------------ | -------------------------------- |
 | `generate_income_statement` | `period`       | `comparison_period`, `department_id` | 損益計算書生成                   |
 | `generate_balance_sheet`    | `period`       | `comparison_period`                  | 貸借対照表生成                   |
-| `generate_cash_flow`        | `period`       | `comparison_period`                  | キャッシュフロー計算書（間接法） |
+| `generate_cash_flow`        | `period`       | `comparison_period`                  | キャッシュフロー計算書 (間接法)  |
 | `generate_trial_balance`    | `period`       | -                                    | 試算表生成                       |
 
 ## 入出力例
@@ -212,7 +212,7 @@ D6Eで財務諸表を生成するDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "financial-statements"）
+1. d6e_create_stf でSTFを作成 (name: "financial-statements")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-financial-statements:latest\"}"
@@ -220,10 +220,10 @@ Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 4. d6e_execute_workflow で実行
 
 サポートされている操作:
-- "generate_income_statement": 損益計算書（period必須、comparison_periodオプション）
-- "generate_balance_sheet": 貸借対照表（period必須）
-- "generate_cash_flow": キャッシュフロー計算書（period必須）
-- "generate_trial_balance": 試算表（period必須）
+- "generate_income_statement": 損益計算書 (period必須、comparison_periodオプション)
+- "generate_balance_sheet": 貸借対照表 (period必須)
+- "generate_cash_flow": キャッシュフロー計算書 (period必須)
+- "generate_trial_balance": 試算表 (period必須)
 
 まずは operation: "generate_trial_balance", period: "2025-01" で試算表を生成してください。
 ```
@@ -239,7 +239,7 @@ Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 - パラメータ: period: "2025-01", comparison_period: "2024-01"
 
 手順:
-1. STFとワークフローを作成（runtime: "docker"）
+1. STFとワークフローを作成 (runtime: "docker")
 2. account_balancesテーブルへのSELECTポリシーを設定
 3. ワークフローを実行
 
@@ -254,7 +254,7 @@ Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 
 実行ステップ:
-1. STF作成（name: "financial-statements", runtime: "docker"）
+1. STF作成 (name: "financial-statements", runtime: "docker")
 
 2. ポリシー設定:
    - ポリシーグループ作成
@@ -280,7 +280,7 @@ Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 - `chart_of_accounts` - 勘定科目タイプ定義
 - `account_balances` - 期末残高
 - `fiscal_periods` - 会計期間
-- `departments` - 部門（オプション）
+- `departments` - 部門 (オプション)
 
 スキーマの詳細は `docs/DATABASE_SCHEMA.md` を参照してください。
 

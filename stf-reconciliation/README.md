@@ -241,7 +241,7 @@ D6Eで勘定照合を行うDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "reconciliation"）
+1. d6e_create_stf でSTFを作成 (name: "reconciliation")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-reconciliation:latest\"}"
@@ -249,9 +249,9 @@ Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 4. d6e_execute_workflow で実行
 
 サポートされている操作:
-- "create_bank_reconciliation": 銀行照合（bank_account_id, period, bank_statement_balance, bank_statement_date必須）
-- "create_gl_subledger_rec": GL対補助元帳照合（control_account_id, period, subledger_balance, subledger_source必須）
-- "create_intercompany_rec": 会社間照合（entity_a_account_id, entity_b_account_id, period必須）
+- "create_bank_reconciliation": 銀行照合 (bank_account_id, period, bank_statement_balance, bank_statement_date必須)
+- "create_gl_subledger_rec": GL対補助元帳照合 (control_account_id, period, subledger_balance, subledger_source必須)
+- "create_intercompany_rec": 会社間照合 (entity_a_account_id, entity_b_account_id, period必須)
 - "add_reconciling_item": 照合項目追加
 - "analyze_aging": エイジング分析
 - "get_reconciliation_status": 照合ステータス一覧
@@ -271,7 +271,7 @@ Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 パラメータ:
 - bank_account_id: {現金勘定のUUID}
 - period: "2025-01"
-- bank_statement_balance: 2,600,000（銀行残高証明書の金額）
+- bank_statement_balance: 2,600,000 (銀行残高証明書の金額)
 - bank_statement_date: "2025-01-31"
 
 結果には以下を含めてください:
@@ -289,7 +289,7 @@ Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 
 実行ステップ:
-1. STF作成（name: "reconciliation", runtime: "docker"）
+1. STF作成 (name: "reconciliation", runtime: "docker")
 
 2. ポリシー設定:
    - ポリシーグループ作成
@@ -321,7 +321,7 @@ Docker Image: ghcr.io/d6e-ai/stf-reconciliation:latest
 
 | カテゴリ              | 説明                                   | アクション                   |
 | --------------------- | -------------------------------------- | ---------------------------- |
-| `TIMING`              | 通常のタイミング差異（未決済小切手等） | モニタリング、通常処理で解消 |
+| `TIMING`              | 通常のタイミング差異 (未決済小切手等)  | モニタリング、通常処理で解消 |
 | `ADJUSTMENT_REQUIRED` | 修正仕訳が必要                         | 修正仕訳を起票               |
 | `INVESTIGATION`       | 原因調査が必要                         | 調査して原因を特定           |
 

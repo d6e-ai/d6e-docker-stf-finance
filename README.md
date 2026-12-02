@@ -12,7 +12,7 @@
 | Reconciliation       | `ghcr.io/d6e-ai/stf-reconciliation:latest`       | 銀行照合、GL 対補助元帳照合、会社間照合                |
 | Close Management     | `ghcr.io/d6e-ai/stf-close-management:latest`     | 月次決算タスク管理、進捗追跡、ブロッカー特定           |
 
-## クイックスタート（LLM/AI エージェント向け）
+## クイックスタート (LLM/AI エージェント向け)
 
 ### ステップ 1: STF の作成
 
@@ -76,12 +76,12 @@ Docker Image: ghcr.io/d6e-ai/stf-financial-statements:latest
 パラメータ: period: "2025-01"
 
 手順:
-1. STF作成（runtime: "docker"）
-2. ポリシー設定（accounts, account_balances等へのSELECT）
+1. STF作成 (runtime: "docker")
+2. ポリシー設定 (accounts, account_balances等へのSELECT)
 3. ワークフロー実行
 ```
 
-### 決算カレンダーを作成する（データベース不要）
+### 決算カレンダーを作成する (データベース不要)
 
 ```
 2025年1月の月次決算カレンダーを作成してください。
@@ -96,7 +96,7 @@ Docker Image: ghcr.io/d6e-ai/stf-close-management:latest
 このOperationはデータベース不要で動作します。
 ```
 
-### ウォーターフォールチャートを作成する（データベース不要）
+### ウォーターフォールチャートを作成する (データベース不要)
 
 ```
 売上変動のウォーターフォールチャートを作成してください。
@@ -146,7 +146,7 @@ d6e-docker-stf-finance/
 ├── scripts/
 │   └── build-all.sh                 # 一括ビルドスクリプト
 └── .github/workflows/
-    └── docker-publish.yml           # CI/CD（ghcr.io公開）
+    └── docker-publish.yml           # CI/CD (ghcr.io公開)
 ```
 
 ## 各 STF の操作一覧
