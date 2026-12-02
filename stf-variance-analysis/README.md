@@ -50,7 +50,7 @@ d6e_create_workflow({
 ### ステップ 4: ワークフローの実行
 
 ```javascript
-// ウォーターフォールチャート生成（データベース不要）
+// ウォーターフォールチャート生成 (データベース不要)
 d6e_execute_workflow({
   workflow_id: "{workflow_id}",
   input: {
@@ -96,11 +96,11 @@ d6e_execute_workflow({
 | `generate_variance_narrative` | `variance_item`                               | `additional_context`                              | ❌      | 差異説明文生成                 |
 | `analyze_budget_variance`     | `period`                                      | `budget_version`, `account_type`, `department_id` | ✅      | 予算対実績分析                 |
 | `analyze_period_variance`     | `current_period`, `comparison_period`         | `account_type`                                    | ✅      | 期間比較分析                   |
-| `decompose_variance`          | `account_code`, `period`, `comparison_period` | `decomposition_type`                              | ✅      | 差異分解（価格/数量/構成）     |
+| `decompose_variance`          | `account_code`, `period`, `comparison_period` | `decomposition_type`                              | ✅      | 差異分解 (価格/数量/構成)      |
 
 ## 入出力例
 
-### ウォーターフォールチャート生成（データベース不要）
+### ウォーターフォールチャート生成 (データベース不要)
 
 **入力**:
 
@@ -169,7 +169,7 @@ d6e_execute_workflow({
 }
 ```
 
-### 差異説明文生成（データベース不要）
+### 差異説明文生成 (データベース不要)
 
 **入力**:
 
@@ -261,7 +261,7 @@ d6e_execute_workflow({
 
 ## 🤖 AI エージェントへのプロンプト
 
-### 基本プロンプト（データベース不要）
+### 基本プロンプト (データベース不要)
 
 ```
 D6Eで差異分析を行うDockerスキルを使用してください。
@@ -269,7 +269,7 @@ D6Eで差異分析を行うDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "variance-analysis"）
+1. d6e_create_stf でSTFを作成 (name: "variance-analysis")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-variance-analysis:latest\"}"
@@ -277,13 +277,13 @@ Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 4. d6e_execute_workflow で実行
 
 データベース不要の操作:
-- "generate_waterfall": ウォーターフォールチャート（start_value, end_value, drivers必須）
-- "generate_variance_narrative": 差異説明文（variance_item必須）
+- "generate_waterfall": ウォーターフォールチャート (start_value, end_value, drivers必須)
+- "generate_variance_narrative": 差異説明文 (variance_item必須)
 
 データベース必要な操作:
-- "analyze_budget_variance": 予算対実績（period必須）
-- "analyze_period_variance": 期間比較（current_period, comparison_period必須）
-- "decompose_variance": 差異分解（account_code, period, comparison_period必須）
+- "analyze_budget_variance": 予算対実績 (period必須)
+- "analyze_period_variance": 期間比較 (current_period, comparison_period必須)
+- "decompose_variance": 差異分解 (account_code, period, comparison_period必須)
 
 まずはウォーターフォールチャートで動作確認してください。
 ```
@@ -309,7 +309,7 @@ Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 テキスト形式のウォーターフォールと、各要因が全体変動に占める割合を表示してください。
 ```
 
-### 完全な実行例プロンプト（予算分析）
+### 完全な実行例プロンプト (予算分析)
 
 ```
 2025年1月の費用予算対実績分析を行ってください。
@@ -317,7 +317,7 @@ Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 
 実行ステップ:
-1. STF作成（name: "variance-analysis", runtime: "docker"）
+1. STF作成 (name: "variance-analysis", runtime: "docker")
 
 2. ポリシー設定:
    - ポリシーグループ作成
@@ -343,9 +343,9 @@ Docker Image: ghcr.io/d6e-ai/stf-variance-analysis:latest
 重要な差異については、generate_variance_narrative操作で説明文を生成してください。
 ```
 
-## 重要性基準（Materiality Thresholds）
+## 重要性基準 (Materiality Thresholds)
 
-デフォルトの重要性基準（リクエストごとにカスタマイズ可能）:
+デフォルトの重要性基準 (リクエストごとにカスタマイズ可能):
 
 | 勘定科目規模          | 金額基準 | 率基準 |
 | --------------------- | -------- | ------ |
@@ -379,7 +379,7 @@ Error: Policy violation - SELECT not allowed on table 'budgets'
 # ビルド
 docker build -t stf-variance-analysis:latest .
 
-# テスト（データベース不要）
+# テスト (データベース不要)
 echo '{
   "workspace_id": "test-ws",
   "stf_id": "test-stf",

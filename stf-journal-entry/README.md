@@ -251,7 +251,7 @@ D6Eで仕訳帳を作成するDockerスキルを使用してください。
 Docker Image: ghcr.io/d6e-ai/stf-journal-entry:latest
 
 使用手順:
-1. d6e_create_stf でSTFを作成（name: "journal-entry"）
+1. d6e_create_stf でSTFを作成 (name: "journal-entry")
 2. d6e_create_stf_version で以下を指定:
    - runtime: "docker"
    - code: "{\"image\":\"ghcr.io/d6e-ai/stf-journal-entry:latest\"}"
@@ -259,10 +259,10 @@ Docker Image: ghcr.io/d6e-ai/stf-journal-entry:latest
 4. d6e_execute_workflow で実行
 
 サポートされている操作:
-- "create_journal_entry": 仕訳作成（entry_date, description, lines必須）
-- "validate_journal_entry": 仕訳検証（entry必須）
-- "calculate_depreciation": 減価償却計算（period必須）
-- "calculate_prepaid_amortization": 前払費用償却（period必須）
+- "create_journal_entry": 仕訳作成 (entry_date, description, lines必須)
+- "validate_journal_entry": 仕訳検証 (entry必須)
+- "calculate_depreciation": 減価償却計算 (period必須)
+- "calculate_prepaid_amortization": 前払費用償却 (period必須)
 - "generate_accrual_entry": 未払費用仕訳生成
 - "list_pending_entries": 承認待ち一覧
 
@@ -297,7 +297,7 @@ Docker Image: ghcr.io/d6e-ai/stf-journal-entry:latest
 Docker Image: ghcr.io/d6e-ai/stf-journal-entry:latest
 
 実行ステップ:
-1. STF作成（name: "journal-entry", runtime: "docker"）
+1. STF作成 (name: "journal-entry", runtime: "docker")
 
 2. ポリシー設定:
    - ポリシーグループ作成
@@ -324,7 +324,7 @@ Docker Image: ghcr.io/d6e-ai/stf-journal-entry:latest
 | タイプ      | 説明                                 |
 | ----------- | ------------------------------------ |
 | `STANDARD`  | 通常の取引仕訳                       |
-| `ADJUSTING` | 決算整理仕訳（未払費用、前払費用等） |
+| `ADJUSTING` | 決算整理仕訳 (未払費用、前払費用等)  |
 | `CLOSING`   | 決算振替仕訳                         |
 | `REVERSING` | リバース仕訳                         |
 
